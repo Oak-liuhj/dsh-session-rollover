@@ -2,6 +2,8 @@
 
 ## 投稿记录
 
+后续核验：1.2.2 已正式发布至 npm，官方源 `latest`、下载校验与隔离安装均通过，PR #27887 正文已更新发布状态。`check` 与 `Submission gate` 两项检查均成功，PR 仍为 open、未合并；市场部署需在合并后独立确认。下方保留提交时的状态记录。
+
 已提交 1.2.2 市场更新 PR：[awesome-dsh-plugin/awesome-dsh-plugin#27887](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27887)。仅更新现有条目的中英文简介，移除旧宿主版本范围，保留运行时接口检查说明。分支为 `Oak-liuhj:codex/update-dsh-session-rollover-1-2-2`，提交为 `7af56d0e93e748bc32d7f3d6bd6e859840b4d407`。提交后核对为 open、无合并冲突、CI 运行中。1.2.2 源码已推送至 GitHub main，npm 官方源仍为 1.2.1，1.2.2 发布待本人完成 CLI 登录授权；PR 正文已明确区分两者，不表示已合并、已部署或 npm 已更新。
 
 2026-11-14 已提交 1.2.1 市场更新 PR：[awesome-dsh-plugin/awesome-dsh-plugin#15310](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/15310)。只更新现有条目的中英文简介，明确声明的 DSH 安装范围；正文区分安装范围与历史实测名单，并附 npm 发布及验证说明。分支为 `Oak-liuhj:codex/update-dsh-session-rollover-1-2-1`，提交为 `e152b33ff193d5393d874d4bca3d0f9bb346f4b5`。提交后检查为 open、无冲突、CI 运行中；合并和部署状态以实时页面为准。
@@ -20,6 +22,16 @@
 - 校验与审核的实时状态以 PR 页面为准。提交 PR 不等于市场已收录；正式收录还需维护者合并及目录后续构建。
 
 ## npm 发布记录
+
+### 1.2.2
+
+[npm 1.2.2](https://www.npmjs.com/package/dsh-session-rollover/v/1.2.2) 已发布，官方源 `latest` 为 `1.2.2`。包内不设置 `engines.dsh` 或 DSH peer 版本限制，保留运行时关键接口检查；不限制版本不代表所有宿主已实测。
+
+- 实际下载包与已审核 tgz 一致：SHA256 `9688d90420d2117923a919ce969d69aa5ff8110758cd9951d2b36d8a0c29de9a`，SHA1 `2247e25d81b4ae4e39f44b99dc445dd3097ae1fc`，SHA512 integrity 已核对。
+- 已从官方源按 `dsh-session-rollover@1.2.2` 在隔离目录安装，版本、无宿主版本约束、默认/具名导出、面板资源与发布格式校验通过。此次发布验证没有修改生产 profile。
+- GitHub 源码已推送。市场更新 PR #27887 已附 npm 发布证据，两项检查通过；本记录不代表 PR 已合并或市场已刷新。
+
+升级命令：`dsh plugin --profile desktop add dsh-session-rollover@1.2.2`。完成后重启桌面 DSH，并保留原数据目录。
 
 ### 1.2.1
 
