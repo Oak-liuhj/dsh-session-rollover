@@ -2,6 +2,8 @@
 
 ## 投稿记录
 
+已提交 1.2.2 市场更新 PR：[awesome-dsh-plugin/awesome-dsh-plugin#27887](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27887)。仅更新现有条目的中英文简介，移除旧宿主版本范围，保留运行时接口检查说明。分支为 `Oak-liuhj:codex/update-dsh-session-rollover-1-2-2`，提交为 `7af56d0e93e748bc32d7f3d6bd6e859840b4d407`。提交后核对为 open、无合并冲突、CI 运行中。1.2.2 源码已推送至 GitHub main，npm 官方源仍为 1.2.1，1.2.2 发布待本人完成 CLI 登录授权；PR 正文已明确区分两者，不表示已合并、已部署或 npm 已更新。
+
 2026-11-14 已提交 1.2.1 市场更新 PR：[awesome-dsh-plugin/awesome-dsh-plugin#15310](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/15310)。只更新现有条目的中英文简介，明确声明的 DSH 安装范围；正文区分安装范围与历史实测名单，并附 npm 发布及验证说明。分支为 `Oak-liuhj:codex/update-dsh-session-rollover-1-2-1`，提交为 `e152b33ff193d5393d874d4bca3d0f9bb346f4b5`。提交后检查为 open、无冲突、CI 运行中；合并和部署状态以实时页面为准。
 
 2026-11-11 已提交市场更新 PR：[awesome-dsh-plugin/awesome-dsh-plugin#14240](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/14240)。只修改现有条目的中英文简介，补充宿主兼容检查；正文说明 1.2.0 已发布及支持的 DSH 版本，并附真实宿主与远程 CI 证据。分支为 `Oak-liuhj:codex/update-dsh-session-rollover-1-2-0`，提交为 `5cd4d474f448a42fc2828978d6e215f9078447e8`。提交不代表已合并，npm/version 元数据仍由市场自动采集。
