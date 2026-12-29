@@ -26,14 +26,16 @@ assert.ok(pkg.keywords.includes('dsh-plugin'));
 assert.equal(pkg.dsh.manifestVersion, 1);
 assert.equal(pkg.dsh.client.platform, 'web');
 const compatibility = JSON.parse(await readFile(await localFile('compatibility/policy.json'), 'utf8'));
-assert.equal(compatibility.schemaVersion, 2);
+assert.equal(compatibility.schemaVersion, 3);
 assert.equal(compatibility.baseline, pkg.dsh.verifiedDsh);
 assert.ok(compatibility.verifiedRuntimeVersions.includes(compatibility.baseline));
 assert.ok(compatibility.verifiedRuntimeVersions.every(version => /^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(version)));
-// 安装范围由显式策略决定；实机验收名单独立维护，新增验收记录无需收窄范围。
-assert.equal(typeof compatibility.supportedRuntimeRange, 'string');
-assert.ok(compatibility.supportedRuntimeRange.trim());
-assert.equal(pkg.engines.dsh, compatibility.supportedRuntimeRange);
+// 不声明宿主版本范围；禁止通过 DSH peer 依赖意外恢复宿主的版本拦截。
+assert.equal(compatibility.installationPolicy, 'no-host-version-constraint');
+assert.equal(Object.hasOwn(compatibility, 'supportedRuntimeRange'), false);
+assert.equal(Object.hasOwn(pkg.engines ?? {}, 'dsh'), false);
+assert.deepEqual(Object.keys(pkg.peerDependencies ?? {}).filter(name =>
+    name === '@deepseek-ai/dsh' || name.startsWith('@deepseek-ai/dsh-')), []);
 for (const version of compatibility.verifiedRuntimeVersions.filter(version => version !== compatibility.baseline)) {
     const evidence = JSON.parse(await readFile(await localFile(`compatibility/runtime-${version}.json`), 'utf8'));
     assert.equal(evidence.passed, true);
