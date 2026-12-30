@@ -2,7 +2,7 @@
 
 ## 投稿记录
 
-后续核验：1.2.2 已正式发布至 npm，官方源 `latest`、下载校验与隔离安装均通过，PR #27887 正文已更新发布状态。`check` 与 `Submission gate` 两项检查均成功，PR 仍为 open、未合并；市场部署需在合并后独立确认。下方保留提交时的状态记录。
+最新复验：已按审核推荐的路径 A 移除 `cordis.patch.yml` 的 UTF-8 BOM，并将 **1.2.3** 正式发布至 npm。官方源 `latest`、下载包逐字节比较、SHA512 integrity、按包名隔离安装、无 BOM 字节检查和 js-yaml 4.1.1 解析均通过。源码修复提交为 [`5abf6fc`](https://github.com/Oak-liuhj/dsh-session-rollover/commit/5abf6fce1d7c87e3b220f0524f4307e6901487f4)。PR #27887 正文已更新，并[留言请求复验](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27887#issuecomment-8205875240)。核验时 PR 仍为 open、未合并，保留 `held: author` 标签；原 `check` 与 `Submission gate` 两项检查成功不等于 BOM 人工复验已通过。市场部署需在合并后独立确认，下方保留历史记录。
 
 已提交 1.2.2 市场更新 PR：[awesome-dsh-plugin/awesome-dsh-plugin#27887](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27887)。仅更新现有条目的中英文简介，移除旧宿主版本范围，保留运行时接口检查说明。分支为 `Oak-liuhj:codex/update-dsh-session-rollover-1-2-2`，提交为 `7af56d0e93e748bc32d7f3d6bd6e859840b4d407`。提交后核对为 open、无合并冲突、CI 运行中。1.2.2 源码已推送至 GitHub main，npm 官方源仍为 1.2.1，1.2.2 发布待本人完成 CLI 登录授权；PR 正文已明确区分两者，不表示已合并、已部署或 npm 已更新。
 
@@ -23,9 +23,20 @@
 
 ## npm 发布记录
 
+### 1.2.3
+
+[npm 1.2.3](https://www.npmjs.com/package/dsh-session-rollover/v/1.2.3) 已发布，官方源 `latest` 为 `1.2.3`。这是 BOM 修复版本；旧版 1.2.2 未覆盖。包内继续不设置 `engines.dsh` 或 DSH peer 版本限制，保留运行时检查和原数据路径。
+
+- [官方 tgz](https://registry.npmjs.org/dsh-session-rollover/-/dsh-session-rollover-1.2.3.tgz) 与已审核包逐字节一致：SHA256 `49df1503076ffd51403c882a74a85a632188a138c8a4c0a40dd6658d63e83d52`，SHA1 `58658a5c652641d60d891cacdfeaa07aa16fbf07`，SHA512 integrity 已核对。
+- 已从官方源按 `dsh-session-rollover@1.2.3` 隔离安装。已安装补丁开头为 `23 20 64 73 68 2d 73 65`，无 `EF BB BF`，js-yaml 4.1.1 解析及 `mode: auto / threshold: 10` 配置核对通过；默认/具名导出、预构建客户端和发布资源校验通过。
+- 102 项本地回归通过；新增 YAML 原始字节编码回归、源码与真实安装包检查和 `.editorconfig` 规则。源码提交的远程四组回归与打包检查通过，但声明扫描中暂存版本 `0.0.0-stage.1` 失败，因此完整工作流不记为全绿，详见 [兼容性记录](../docs/COMPATIBILITY.md)。
+- 市场 PR #27887 已更新公开包证据并请求复验，仍等待维护者；未改生产 profile，未将此次发布校验视为新宿主完整实机验收。
+
+升级命令：`dsh plugin --profile desktop add dsh-session-rollover@1.2.3`。完成后重启桌面 DSH，保留原数据目录；镜像尚未同步时应等待同步或使用官方源的公开包。
+
 ### 1.2.2
 
-[npm 1.2.2](https://www.npmjs.com/package/dsh-session-rollover/v/1.2.2) 已发布，官方源 `latest` 为 `1.2.2`。包内不设置 `engines.dsh` 或 DSH peer 版本限制，保留运行时关键接口检查；不限制版本不代表所有宿主已实测。
+[npm 1.2.2](https://www.npmjs.com/package/dsh-session-rollover/v/1.2.2) 已发布，发布时官方源 `latest` 为 `1.2.2`，现已由 1.2.3 取代。包内不设置 `engines.dsh` 或 DSH peer 版本限制，保留运行时关键接口检查；不限制版本不代表所有宿主已实测。
 
 - 实际下载包与已审核 tgz 一致：SHA256 `9688d90420d2117923a919ce969d69aa5ff8110758cd9951d2b36d8a0c29de9a`，SHA1 `2247e25d81b4ae4e39f44b99dc445dd3097ae1fc`，SHA512 integrity 已核对。
 - 已从官方源按 `dsh-session-rollover@1.2.2` 在隔离目录安装，版本、无宿主版本约束、默认/具名导出、面板资源与发布格式校验通过。此次发布验证没有修改生产 profile。

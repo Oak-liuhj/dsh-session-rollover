@@ -11,15 +11,19 @@
 - npm 声明扫描、夹具回归和真实宿主验收分别记录。扫描通过不自动修改版本约束，不自动发布 npm 包，也不自动改用户 profile。
 - 已安装旧版的用户需更新到移除版本约束的插件包；npm 同一版本不会被覆盖更新。历史发布核验记录见 [投稿材料](../marketplace/SUBMISSION.md)。
 
-## 1.2.3 补丁编码修复（待发布）
+## 1.2.3 补丁编码修复（已发布）
 
 修复宿主挂载补丁 `cordis.patch.yml` 的 UTF-8 BOM，保持配置与分卷逻辑不变。发布检查从原始字节拒绝 BOM、无效 UTF-8 和含 NUL 的编码；实际 tgz 隔离安装后再次执行相同检查。新增两个编码回归，102 项测试通过。1.2.2 的已有 npm 包不能覆盖，用户需升级到修复版本。
+
+官方源 `latest` 已确认为 1.2.3；实际下载包与审核包逐字节一致，SHA512 integrity、按包名隔离安装、已安装补丁的无 BOM 编码及 js-yaml 4.1.1 解析均通过。未设置 `engines.dsh` 或 DSH peer 版本限制。已在市场 PR #27887 [留言请求复验](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27887#issuecomment-8205875240)，当前仍未合并。
+
+源码提交 `5abf6fc` 的[远程运行](https://github.com/Oak-liuhj/dsh-session-rollover/actions/runs/52652254317)中，Windows/Linux 与 Node 22/24 四组回归及打包检查均成功；声明扫描仅 `0.0.0-stage.1` 暂存版本失败，其余 23 个目标通过。因此不将该次完整工作流记录为全绿，也不将公开声明扫描视为新宿主实机验收。
 
 ## 1.2.2 取消宿主版本限制（已发布）
 
 移除安装版本范围，同步发布校验、README、市场简介和双语面板说明。保留所有运行时保护，不改写已有实机验收记录。此变更不代表新宿主已完成实机验收。
 
-npm 官方源 `latest` 已确认为 1.2.2；实际下载包与审核包一致，SHA512 integrity、按包名隔离安装、入口导出及发布资源验证均通过。市场更新 PR #27887 的 `check` 与 `Submission gate` 已通过，仍待合并；发布与市场部署状态分别核实，见 [发布记录](../marketplace/SUBMISSION.md)。
+1.2.2 发布时，npm 官方源 `latest` 为 1.2.2；当时实际下载包与审核包一致，SHA512 integrity、按包名隔离安装、入口导出及发布资源验证通过。后续市场审核发现补丁 BOM，已由 1.2.3 修复并取代。市场更新 PR #27887 的 `check` 与 `Submission gate` 已通过，仍待复验合并；发布与市场部署状态分别核实，见 [发布记录](../marketplace/SUBMISSION.md)。
 
 ## 1.2.1 范围调整（2026-11-14，历史策略）
 
