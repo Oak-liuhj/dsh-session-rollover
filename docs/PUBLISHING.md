@@ -1,6 +1,6 @@
 # 发布与升级指南
 
-公开包名为 `dsh-session-rollover`，npm 已发布版本为 1.2.2，维护者 Oak-liuhj。仓库：[Oak-liuhj/dsh-session-rollover](https://github.com/Oak-liuhj/dsh-session-rollover)。支持在宿主中直接填写 npm 包名安装；市场收录不代替 npm 发布。实际公开版本以 npm 官方源和 GitHub Release 为准，发布核验记录见 [投稿材料](../marketplace/SUBMISSION.md)。
+公开包名为 `dsh-session-rollover`，当前源码版本为 1.2.3（待发布），维护者 Oak-liuhj。仓库：[Oak-liuhj/dsh-session-rollover](https://github.com/Oak-liuhj/dsh-session-rollover)。支持在宿主中直接填写 npm 包名安装；市场收录不代替 npm 发布。实际公开版本以 npm 官方源和 GitHub Release 为准，发布核验记录见 [投稿材料](../marketplace/SUBMISSION.md)。
 
 ## 构建与打包
 
@@ -13,6 +13,8 @@ npm pack --pack-destination D:/release
 
 `prepack` 构建并核对清单、挂载补丁、ModuleLoader 包名、双语说明、图标和截图。GitHub 源安装依赖已提交的 `client.js`，不运行 prepare 或安装时构建。包无第三方运行时依赖。除静态检查外，还应解压实际 tgz 并验证入口、兼容导出及资源是否齐全。
 
+宿主补丁与市场 YAML 必须使用 **无 BOM 的 UTF-8**。`.editorconfig` 为 YAML 指定 `charset = utf-8`；发布检查直接检查原始字节，禁止 `EF BB BF` 文件头。`check:package` 会在隔离安装后的包中复查，避免只验证源码。修复已发布包的编码错误必须提升版本号，不能覆盖旧 npm 版本。
+
 ## 发布到 npm
 
 1. 使用有权维护此包的 npm 账号登录。浏览器登录与双重验证由账号持有人完成，不将密码、验证码或令牌写入仓库。
@@ -22,8 +24,8 @@ npm pack --pack-destination D:/release
 ```powershell
 npm login --auth-type=web --registry=https://registry.npmjs.org/
 npm whoami --registry=https://registry.npmjs.org/
-npm publish "D:/release/dsh-session-rollover-1.2.2.tgz" --access public --registry=https://registry.npmjs.org/
-npm view dsh-session-rollover@1.2.2 version dist.integrity --registry=https://registry.npmjs.org/
+npm publish "D:/release/dsh-session-rollover-1.2.3.tgz" --access public --registry=https://registry.npmjs.org/
+npm view dsh-session-rollover@1.2.3 version dist.integrity --registry=https://registry.npmjs.org/
 ```
 
 4. 在隔离目录从 npm 安装并核对包名、版本、挂载补丁、预构建客户端与模块导入；只有 npm 返回该版本且下载验证通过，才确认包名安装可用。

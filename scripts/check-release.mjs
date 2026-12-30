@@ -4,6 +4,7 @@ import {readFile, stat, realpath} from 'node:fs/promises';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import path from 'node:path';
 import vm from 'node:vm';
+import {decodeYaml} from './yaml-encoding.mjs';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
@@ -49,7 +50,7 @@ assert.deepEqual(Object.keys(pkg.dependencies ?? {}), []);
 assert.equal(pkg.scripts.prepare, undefined);
 assert.equal(pkg.scripts.postinstall, undefined);
 
-const patch = await readFile(await localFile(pkg.dsh.bundle.patch), 'utf8');
+const patch = decodeYaml(await readFile(await localFile(pkg.dsh.bundle.patch)), pkg.dsh.bundle.patch);
 assert.match(patch, /- insert:\s+\n?\s*- id: session-rollover\s+name: 'dsh-session-rollover'/);
 for (const lang of ['zh', 'en']) {
     const {meta} = JSON.parse(await readFile(await localFile(pkg.exports['./locale/*.json'].replace('*', lang)), 'utf8'));
@@ -64,7 +65,8 @@ const shots = JSON.parse(await readFile(await localFile('screenshots.json'), 'ut
 assert.ok(Array.isArray(shots) && shots.length >= 1 && shots.length <= 8);
 for (const shot of shots) { assert.match(shot, /\.(png|jpe?g|webp)$/i); await localFile(shot); }
 
-const entry = await readFile(await localFile('marketplace/Oak-liuhj__dsh-session-rollover.yml'), 'utf8');
+const entryPath = 'marketplace/Oak-liuhj__dsh-session-rollover.yml';
+const entry = decodeYaml(await readFile(await localFile(entryPath)), entryPath);
 assert.deepEqual(entry.split(/\r?\n/).filter(line => /^\w/.test(line)).map(line => line.split(':')[0]).sort(),
     ['category', 'description', 'icon', 'name', 'url']);
 for (const line of [`url: ${repo}`, 'name: Oak-liuhj/dsh-session-rollover', 'category: session',
